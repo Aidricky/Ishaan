@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Hub</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+header{padding:20px;font-size:2em;background:#1e293b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:16px;cursor:pointer;transition:0.2s}
+.card:hover{transform:scale(1.05);background:#334155}
+#gameScreen{display:none;padding:20px}
+button{padding:10px 15px;border:none;border-radius:8px;background:#38bdf8;cursor:pointer;margin-bottom:10px}
+iframe{border:none;border-radius:12px;width:90%;height:500px}
+</style>
+</head>
+
+<body>
+
+<header>🎮 Game Hub</header>
+
+<div id="menu">
+  <div class="grid">
+    <div class="card" onclick="openGame('moto')">Moto X3M</div>
+    <div class="card" onclick="openGame('slope')">Slope</div>
+    <div class="card" onclick="openGame('subway')">Subway Surfers</div>
+  </div>
+</div>
+
+<div id="gameScreen">
+  <button onclick="goBack()">⬅ Back</button>
+  <div id="gameContainer"></div>
+</div>
+
+<script>
+function openGame(game){
+  document.getElementById('menu').style.display='none';
+  document.getElementById('gameScreen').style.display='block';
+  const container=document.getElementById('gameContainer');
+  container.innerHTML='';
+
+  if(game==='moto'){
+    container.innerHTML=`<h2>Moto X3M</h2>
+    <iframe src="https://www.crazygames.com/embed/moto-x3m"></iframe>`;
+  }
+
+  if(game==='slope'){
+    container.innerHTML=`<h2>Slope</h2>
+    <iframe src="https://ubg365.github.io/slope/"></iframe>`;
+  }
+
+  if(game==='subway'){
+    container.innerHTML=`<h2>Subway Surfers</h2>
+    <iframe src="https://ubg365.github.io/subway-surfers/"></iframe>`;
+  }
+}
+
+function goBack(){
+  document.getElementById('menu').style.display='block';
+  document.getElementById('gameScreen').style.display='none';
+}
+</script>
+
+</body>
+</html>
